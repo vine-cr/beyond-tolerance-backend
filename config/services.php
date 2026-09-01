@@ -36,7 +36,7 @@ return [
     ],
 
     'standards' => [
-        'url' => env('STANDARDS_API_URL', 'http://localhost:8000/api'),
+        'url' => env('STANDARDS_API_URL', 'http://127.0.0.1:49152/api'),
     ],
 
 ];

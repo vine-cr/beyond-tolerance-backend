@@ -7,8 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class Shaft extends Model
 {
     protected $fillable = [
+        'itNumber',
         'nominal',
-        'letter',
-        'it'
+        'fundamentalDeviation',
+        'upperDeviation',
+        'lowerDeviation'
+    ];
+
+    protected $casts = [
+        'itNumber'             => 'integer',
+        'nominal'              => 'integer',
+        'fundamentalDeviation' => 'decimal, 2',
+        'upperDeviation'       => 'decimal, 2',
+        'lowerDeviation'       => 'decimal, 2'
     ];
 }
