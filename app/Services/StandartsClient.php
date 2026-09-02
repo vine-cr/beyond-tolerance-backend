@@ -11,11 +11,11 @@ use App\DTOs\DeviationsDto;
 class StandartsClient 
 {
     protected string $baseUrl;
-    protected int $timeout;
+    protected int $timeout = 5;
 
-    public function __construct($baseUrl)
+    public function __construct(?string $baseUrl = null)
     {
-        $this->$baseUrl = rtrim(config('service.standarts.url', '/'));
+        $this->baseUrl = rtrim($baseUrl ?? config('services.standards.url'), '/');
     }
 
     protected function get(string $endpoint, array $query = []): ?array
@@ -45,10 +45,10 @@ class StandartsClient
         }
     }
 
-    public function geItValue(float $nominal, string $grade): ?ItvalueDto
+    public function getItValue(float $nominal, string $grade): ?ItvalueDto
     {
         $data = $this->get(
-            '/it-values',
+            '/it-value',
             [
                 'nominal' => $nominal,
                 'grade'   => $grade,
@@ -84,7 +84,7 @@ class StandartsClient
             $query['grade'] = $grade;
         }
 
-        $data = $this->get('/Shaft-deviation', $query);
+        $data = $this->get('/shaft-deviation', $query);
 
         return empty($data) ? null : DeviationsDto::fromArray($data);
     }
